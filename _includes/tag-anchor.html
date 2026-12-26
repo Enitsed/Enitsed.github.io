@@ -1,0 +1,2 @@
+{%- assign tag_slug = include.tag | slugify -%}
+tag-{{- tag_slug | default: include.tag | escape -}}

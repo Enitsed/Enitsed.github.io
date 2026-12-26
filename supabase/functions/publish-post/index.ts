@@ -13,7 +13,10 @@ const ALLOWED_ORIGINS = [
   "http://127.0.0.1:4000",
 ];
 
-const SLUG_RE = /^[a-z0-9-]{1,120}$/;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const RESERVED_SLUG_RE = /^(?:tags|page[0-9]+)$/;
+const POST_PATH_RE = /(?:^|\/)_posts\/(?:.*\/)?\d{2,4}-\d{1,2}-\d{1,2}-([^/]*)\.[^./]+$/;
+const GITHUB_TIMEOUT_MS = 10_000;
 const MAX = { title: 120, excerpt: 200, body: 100_000, tags: 10, tag: 40 };
 
 function cors(origin: string | null) {
@@ -56,6 +59,32 @@ function seoulDate() {
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
+}
+
+// Jekyll 3.10 renders :title with the case-preserving "pretty" slugifier.
+function postSlug(path: string) {
+  const name = POST_PATH_RE.exec(path)?.[1];
+  return name?.replace(/[^\p{Alphabetic}\p{Decimal_Number}._~!$&'()+,;=@]+/gu, "-").replace(/^-|-$/g, "");
+}
+
+async function listRepositoryPaths(api: string, branch: string, headers: HeadersInit): Promise<string[] | null> {
+  const ref = encodeURIComponent(`refs/heads/${branch}`);
+  const response = await fetch(`${api}/git/trees/${ref}?recursive=1`, {
+    headers,
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+  });
+  if (!response.ok) return null;
+
+  // GitHub may return a partial tree with HTTP 200 when its entry or size cap is reached.
+  const listing = await response.json();
+  if (listing?.truncated !== false || !Array.isArray(listing.tree)) return null;
+
+  const paths: string[] = [];
+  for (const entry of listing.tree) {
+    if (typeof entry?.path !== "string") return null;
+    paths.push(entry.path);
+  }
+  return paths;
 }
 
 Deno.serve(async (req) => {
@@ -104,7 +133,12 @@ Deno.serve(async (req) => {
   const tags = Array.isArray(payload.tags) ? payload.tags.map((t) => String(t).trim()).filter(Boolean) : [];
 
   if (!title || title.length > MAX.title) return json({ message: "제목을 확인해 주세요." }, 422, origin);
-  if (!SLUG_RE.test(slug)) return json({ message: "슬러그는 영문 소문자·숫자·하이픈만 쓸 수 있습니다." }, 422, origin);
+  if (slug.length > 120 || !SLUG_RE.test(slug)) {
+    return json({ message: "슬러그는 120자 이내의 영문 소문자·숫자를 사용하고, 단어 사이에 하이픈 하나를 넣어 주세요." }, 422, origin);
+  }
+  if (RESERVED_SLUG_RE.test(slug)) {
+    return json({ message: "태그 목록과 페이지 탐색에 예약된 슬러그입니다. 슬러그를 바꿔 주세요." }, 409, origin);
+  }
   if (excerpt.length > MAX.excerpt) return json({ message: "요약이 너무 깁니다." }, 422, origin);
   if (!body.trim() || body.length > MAX.body) return json({ message: "본문을 확인해 주세요." }, 422, origin);
   if (tags.length > MAX.tags || tags.some((t) => t.length > MAX.tag)) {
@@ -127,6 +161,7 @@ Deno.serve(async (req) => {
   ].filter((line) => line !== null).join("\n");
 
   const path = `_posts/${date}-${slug}.md`;
+  const api = `https://api.github.com/repos/${repo}`;
   const gh = {
     Authorization: `Bearer ${ghToken}`,
     Accept: "application/vnd.github+json",
@@ -134,30 +169,28 @@ Deno.serve(async (req) => {
     "User-Agent": "publish-post-fn",
   };
 
-  // 5. 같은 경로가 이미 있으면 거절한다. sha 를 채워 덮어쓰는 경로는 만들지 않는다.
-  const existing = await fetch(
-    `https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`,
-    { headers: gh },
-  );
-  if (existing.status === 200) {
-    return json({ message: "같은 날짜·슬러그의 글이 이미 있습니다. 슬러그를 바꿔 주세요." }, 409, origin);
-  }
-  if (existing.status !== 404) {
+  // 5. 날짜가 달라도 /blog/<slug>/ 는 같으므로 브랜치 전체의 글 파일명을 확인한다.
+  const paths = await listRepositoryPaths(api, branch, gh).catch(() => null);
+  if (!paths) {
     return json({ message: "저장소를 확인하지 못했습니다." }, 502, origin);
   }
+  if (paths.some((existingPath) => existingPath === path || postSlug(existingPath) === slug)) {
+    return json({ message: "같은 슬러그의 글이 이미 있습니다. 슬러그를 바꿔 주세요." }, 409, origin);
+  }
 
-  // 6. 커밋
+  // 6. Contents API에는 sha 없이 요청하여 이미 존재하는 파일을 덮어쓰지 않는다.
   const content = base64(new TextEncoder().encode(front + body.trimEnd() + "\n"));
-  const put = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+  const put = await fetch(`${api}/contents/${path}`, {
     method: "PUT",
     headers: { ...gh, "Content-Type": "application/json" },
     body: JSON.stringify({ message: `post: ${title}`, content, branch }),
-  });
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+  }).catch(() => null);
 
-  if (!put.ok) {
+  if (!put?.ok) {
     return json({ message: "커밋하지 못했습니다." }, 502, origin);
   }
 
-  const result = await put.json();
-  return json({ path, commit_url: result.commit?.html_url ?? null }, 201, origin);
+  const result = await put.json().catch(() => null);
+  return json({ path, commit_url: result?.commit?.html_url ?? null }, 201, origin);
 });

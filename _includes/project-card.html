@@ -1,20 +1,38 @@
 {% assign p = include.project %}
-<article class="card">
-  <div class="card__thumb grad--{{ p.gradient | default: 'blue-purple' }}">
-    <span class="card__year mono-label">{{ p.year }}</span>
-  </div>
+<article class="card project-card">
+  <div class="project-card__accent grad--{{ p.gradient | default: 'blue-purple' }}" aria-hidden="true"></div>
   <div class="card__body">
-    <h3 class="card__title">{{ p.title }}</h3>
-    {% if p.role %}<p class="card__role mono-label">{{ p.role }}</p>{% endif %}
-    <p class="card__desc">{{ p.description }}</p>
-    {% if p.tech %}
-    <ul class="card__tech">
-      {% for t in p.tech %}<li>{{ t }}</li>{% endfor %}
+    <div class="project-card__header">
+      <h3 class="card__title">{{ p.title | escape }}</h3>
+      {% if p.year %}<span class="mono-label">{{ p.year }}</span>{% endif %}
+    </div>
+    {% if p.role %}<p class="card__role mono-label">{{ p.role | escape }}</p>{% endif %}
+    <p class="card__desc">{{ p.description | escape }}</p>
+    {% if p.highlights and p.highlights.size > 0 %}
+    {% assign highlight_limit = include.highlight_limit | default: p.highlights.size %}
+    <ul class="project-card__highlights" aria-label="주요 성과">
+      {% for highlight in p.highlights limit: highlight_limit %}
+      <li>{{ highlight | escape }}</li>
+      {% endfor %}
     </ul>
     {% endif %}
+    {% if p.tech %}
+    {% assign tech_limit = include.tech_limit | default: p.tech.size %}
+    {% assign remaining_tech = p.tech.size | minus: tech_limit %}
+    <ul class="card__tech" aria-label="사용 기술">
+      {% for t in p.tech limit: tech_limit %}<li>{{ t | escape }}</li>{% endfor %}
+      {% if remaining_tech > 0 %}<li>외 {{ remaining_tech }}개</li>{% endif %}
+    </ul>
+    {% endif %}
+    {% if p.case_study or p.link or p.repo or p.reading %}
     <div class="card__links">
-      {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">Live ↗</a>{% endif %}
-      {% if p.repo %}<a href="{{ p.repo }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
+      {% if p.case_study %}<a href="{{ p.case_study | relative_url }}"><span class="sr-only">{{ p.title | escape }} </span>사례 보기 →</a>{% endif %}
+      {% for article in p.reading %}
+        <a href="{{ article.url | relative_url }}">{{ article.label | escape }} →</a>
+      {% endfor %}
+      {% if p.link %}<a href="{{ p.link | escape }}" target="_blank" rel="noopener"><span class="sr-only">{{ p.title | escape }} </span>Live ↗</a>{% endif %}
+      {% if p.repo %}<a href="{{ p.repo | escape }}" target="_blank" rel="noopener"><span class="sr-only">{{ p.title | escape }} </span>Code ↗</a>{% endif %}
     </div>
+    {% endif %}
   </div>
 </article>

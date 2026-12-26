@@ -49,11 +49,14 @@ plugins:
   - jekyll-sitemap
 
 exclude:
+  - debug.log
+  - node_modules
   - Gemfile
   - Gemfile.lock
   - README.md
   - LICENSE.txt
   - docs
+  - script
   - supabase
   - .superpowers
   - vendor

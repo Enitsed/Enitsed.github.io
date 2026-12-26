@@ -3,25 +3,29 @@ layout: default
 title: Work
 description: 정슬기의 프로젝트 모음 — 백엔드, DevOps, 스마트컨트랙트.
 ---
-<div class="section">
-  <p class="mono-label">// all projects</p>
+<div class="section work-index">
   <h1>Work</h1>
-  <div class="grid grid-2">
-    {% for p in site.data.projects %}
-      {% include project-card.html project=p %}
-    {% endfor %}
-  </div>
+  <section aria-labelledby="company-projects">
+    <div class="section-head">
+      <h2 class="portfolio-section-title" id="company-projects">업무 프로젝트</h2>
+    </div>
+    <div class="grid portfolio-grid grid-2">
+      {% for p in site.data.projects %}
+        {% include project-card.html project=p %}
+      {% endfor %}
+    </div>
+  </section>
 </div>
 
-<div class="section">
+<section class="section" aria-labelledby="side-projects">
   <div class="section-head">
-    <p class="mono-label">// side projects</p>
+    <h2 class="portfolio-section-title" id="side-projects">개인 프로젝트</h2>
     <a href="https://github.com/Enitsed" target="_blank" rel="noopener">github ↗</a>
   </div>
   <p class="section-note">회사 프로젝트 외에 개인적으로 만들고 실험한 오픈소스 저장소들입니다.</p>
-  <div class="grid grid-2">
+  <div class="grid portfolio-grid grid-2">
     {% for p in site.data.side_projects %}
       {% include project-card.html project=p %}
     {% endfor %}
   </div>
-</div>
+</section>

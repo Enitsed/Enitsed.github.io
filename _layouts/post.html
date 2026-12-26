@@ -5,15 +5,42 @@ layout: default
   <p class="mono-label">
     <a href="{{ '/blog/' | relative_url }}">← blog</a>
   </p>
-  <h1 class="post__title">{{ page.title }}</h1>
+  <h1 class="post__title">{{ page.title | escape }}</h1>
   <p class="post__meta mono-label">
-    {{ page.date | date: "%Y.%m.%d" }}
-    {% if page.tags %}· {% for t in page.tags %}#{{ t }} {% endfor %}{% endif %}
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>
     · <span class="post__reading-time">{% include reading-time.html content=content %}</span>
   </p>
-  <div class="post__body">
-    {{ content }}
+  {% if page.tags and page.tags != empty %}
+    <ul class="post-item__tags post__tags" aria-label="글 태그">
+      {% for tag in page.tags %}
+        <li><a href="{{ '/blog/tags/' | relative_url }}#{% include tag-anchor.html tag=tag %}">#{{ tag | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  <div class="post-progress" aria-hidden="true" hidden><span></span></div>
+  <div class="post__reading-layout">
+    <aside class="post__sidebar" hidden>
+      <details class="post-toc">
+        <summary>이 글의 목차</summary>
+        <nav aria-label="이 글의 목차"><ol></ol></nav>
+      </details>
+    </aside>
+    <div class="post__body">
+      {{ content | replace: '<table>', '<div class="post-table"><table>' | replace: '<table ', '<div class="post-table"><table ' | replace: '</table>', '</table></div>' }}
+    </div>
   </div>
+  <span class="post-copy-status" role="status"></span>
   {% include post-nav.html %}
+  {% if page.tags and page.tags != empty %}
+    <div data-related-posts="{{ '/blog/search.json' | relative_url }}" data-post-url="{{ page.url | relative_url }}">
+      <section class="related-posts" aria-labelledby="related-posts-title" hidden>
+        <h2 id="related-posts-title">관련 글</h2>
+        <p class="related-posts__status" role="status"></p>
+        <ul class="compact-post-list"></ul>
+        <button class="btn" type="button" hidden>다시 시도</button>
+      </section>
+    </div>
+  {% endif %}
 </article>
 {% include comments.html %}
+<script defer src="{{ '/assets/js/blog-post.js' | relative_url }}"></script>

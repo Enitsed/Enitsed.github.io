@@ -4,6 +4,8 @@ _site
 .jekyll-cache/
 .superpowers/
 node_modules/
+debug.log
+supabase/.temp/
 yarn.lock
 vendor/
 

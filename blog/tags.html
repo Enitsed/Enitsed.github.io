@@ -5,7 +5,7 @@ permalink: /blog/tags/
 description: 태그별로 모아 본 정슬기의 개발 블로그 글 목록.
 ---
 <div class="section">
-  <p class="mono-label">// browse by tag</p>
+  <p class="mono-label"><a href="{{ '/blog/' | relative_url }}">← blog</a></p>
   <h1>Tags</h1>
 
   {% assign tag_pairs = site.tags | sort %}
@@ -13,11 +13,9 @@ description: 태그별로 모아 본 정슬기의 개발 블로그 글 목록.
   <ul class="tag-chips">
     {% for tag in tag_pairs %}
       {% assign tag_name = tag[0] %}
-      {% assign tag_slug = tag_name | slugify %}
-      {% if tag_slug == '' %}{% assign tag_slug = forloop.index %}{% endif %}
       <li>
-        <a class="tag-chip" href="#tag-{{ tag_slug }}">
-          <span class="tag-chip__name">#{{ tag_name }}</span>
+        <a class="tag-chip" href="#{% include tag-anchor.html tag=tag_name %}">
+          <span class="tag-chip__name">#{{ tag_name | escape }}</span>
           <span class="tag-chip__count">{{ tag[1] | size }}</span>
         </a>
       </li>
@@ -26,19 +24,22 @@ description: 태그별로 모아 본 정슬기의 개발 블로그 글 목록.
 
   {% for tag in tag_pairs %}
     {% assign tag_name = tag[0] %}
-    {% assign tag_slug = tag_name | slugify %}
-    {% if tag_slug == '' %}{% assign tag_slug = forloop.index %}{% endif %}
     {% assign tag_posts = tag[1] | sort: 'date' | reverse %}
-    <section class="tag-section" id="tag-{{ tag_slug }}">
+    <section class="tag-section" id="{% include tag-anchor.html tag=tag_name %}">
       <div class="tag-section__head">
-        <h2 class="tag-section__title">#{{ tag_name }}</h2>
+        <h2 class="tag-section__title">#{{ tag_name | escape }}</h2>
         <span class="tag-section__count mono-label">{{ tag_posts | size }} posts</span>
       </div>
-      <div class="post-list">
+      <ul class="compact-post-list">
         {% for post in tag_posts %}
-          {% include post-card.html post=post %}
+          <li>
+            <a href="{{ post.url | relative_url }}" class="post-row">
+              <span class="post-row__title">{{ post.title | escape }}</span>
+              <time class="post-row__date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            </a>
+          </li>
         {% endfor %}
-      </div>
+      </ul>
     </section>
   {% endfor %}
 </div>

@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign project = site.data.projects | where: "case_study", page.url | first %}
+<article class="project-detail section">
+  <header class="project-detail__header">
+    <a class="project-detail__back" href="{{ '/work/' | relative_url }}">← 전체 프로젝트</a>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="project-detail__lead">{{ project.description | escape }}</p>
+    <dl class="project-detail__meta">
+      <div><dt>담당</dt><dd>{{ project.role | escape }}</dd></div>
+      <div><dt>프로젝트 연도</dt><dd>{{ project.year }}</dd></div>
+    </dl>
+    <ul class="card__tech" aria-label="사용 기술">
+      {% for tech in project.tech %}<li>{{ tech | escape }}</li>{% endfor %}
+    </ul>
+  </header>
+
+  <div class="project-detail__body post__body">
+    {{ content }}
+    <h2>결과</h2>
+    <ul>
+      {% for highlight in project.highlights %}
+      <li>{{ highlight | escape }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% if page.related_posts %}
+  <section class="project-detail__reading" aria-labelledby="related-reading">
+    <h2 id="related-reading">관련 기술 글</h2>
+    <ul>
+      {% for related in page.related_posts %}
+        {% assign post = site.posts | where: "url", related.url | first %}
+        {% if post %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          <p>{{ related.description | escape }}</p>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if project.link %}
+  <p><a href="{{ project.link | escape }}" target="_blank" rel="noopener">{{ page.title | escape }} 서비스 페이지 ↗</a></p>
+  {% endif %}
+</article>

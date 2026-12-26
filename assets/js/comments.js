@@ -4,6 +4,7 @@
 // 줄바꿈은 CSS 의 white-space: pre-wrap 이 처리한다.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.112.4";
 
+const PAGE_SIZE = 20;
 const root = document.getElementById("comments");
 if (root) init(root);
 
@@ -15,6 +16,10 @@ function init(root) {
   const $ = (id) => document.getElementById(id);
   const statusEl = $("comments-status");
   const listEl = $("comments-list");
+  const retryEl = $("comments-retry");
+  const paginationEl = $("comments-pagination");
+  const prevEl = $("comments-prev");
+  const nextEl = $("comments-next");
   const signinEl = $("comments-signin");
   const formEl = $("comments-form");
   const bodyEl = $("comments-body");
@@ -25,32 +30,84 @@ function init(root) {
   const meAvatarEl = $("comments-me-avatar");
 
   let session = null;
+  let page = 0;
+  let requestedPage = 0;
+  let latestRequest = 0;
+  let loading = true;
+  let hasNext = false;
+  const pendingDeletes = new Set();
   const RETURN_KEY = "comments:returning";
 
   // ── 조회 · 렌더 ──────────────────────────────────────────────
-  async function load() {
-    const { data, error } = await sb
-      .from("comments")
-      .select("id, user_id, author_name, author_avatar, body, created_at")
-      .eq("post_slug", slug)
-      .is("deleted_at", null)
-      .order("created_at", { ascending: true });
+  async function load(targetPage = requestedPage, focusFrom = document.activeElement) {
+    const request = ++latestRequest;
+    requestedPage = targetPage;
+    loading = true;
+    statusEl.textContent = "댓글을 불러오는 중…";
+    updatePagination();
 
-    if (error) {
-      // 프로젝트 일시정지·네트워크 실패. 글 본문 읽기는 영향받지 않는다.
+    try {
+      while (true) {
+        const offset = requestedPage * PAGE_SIZE;
+        const { data, error } = await sb
+          .from("comments")
+          .select("id, user_id, author_name, author_avatar, body, created_at")
+          .eq("post_slug", slug)
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(offset, offset + PAGE_SIZE);
+
+        if (request !== latestRequest) return;
+        if (error) throw error;
+
+        // 마지막 페이지의 댓글이 삭제되면 직전 페이지에서 다시 조회한다.
+        if (!data.length && requestedPage > 0) {
+          requestedPage--;
+          continue;
+        }
+
+        page = requestedPage;
+        hasNext = data.length > PAGE_SIZE;
+        const comments = data.slice(0, PAGE_SIZE);
+        listEl.replaceChildren(...comments.map(render));
+        statusEl.textContent = comments.length
+          ? `최신순 · ${page + 1}페이지 · 댓글 ${comments.length}개`
+          : "첫 댓글을 남겨 보세요.";
+        if ([prevEl, nextEl, retryEl].includes(focusFrom) && document.activeElement === focusFrom) {
+          statusEl.focus();
+        }
+        retryEl.hidden = true;
+        break;
+      }
+    } catch {
+      if (request !== latestRequest) return;
       statusEl.textContent = "댓글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
-      statusEl.hidden = false;
-      return;
+      retryEl.hidden = false;
+      if ([prevEl, nextEl].includes(focusFrom) && document.activeElement === focusFrom) {
+        retryEl.focus();
+      }
+    } finally {
+      if (request === latestRequest) {
+        loading = false;
+        updatePagination();
+      }
     }
+  }
 
-    listEl.replaceChildren(...data.map(render));
-    statusEl.textContent = data.length ? `댓글 ${data.length}개` : "첫 댓글을 남겨 보세요.";
-    statusEl.hidden = false;
+  function updatePagination() {
+    const blocked = loading || !retryEl.hidden;
+    listEl.setAttribute("aria-busy", String(loading));
+    retryEl.setAttribute("aria-disabled", String(loading));
+    paginationEl.hidden = page === 0 && !hasNext;
+    prevEl.setAttribute("aria-disabled", String(blocked || page === 0));
+    nextEl.setAttribute("aria-disabled", String(blocked || !hasNext));
   }
 
   function render(c) {
     const li = document.createElement("li");
     li.className = "comments__item";
+    li.dataset.commentId = c.id;
 
     const head = document.createElement("div");
     head.className = "comments__head";
@@ -84,6 +141,7 @@ function init(root) {
       del.type = "button";
       del.className = "comments__delete";
       del.textContent = "삭제";
+      del.disabled = pendingDeletes.has(c.id);
       del.addEventListener("click", () => remove(c.id, del));
       head.append(del);
     }
@@ -143,23 +201,28 @@ function init(root) {
     bodyEl.value = "";
     updateCount();
     // 낙관적 추가 대신 재조회한다 — 트리거가 거부한 경우를 사용자에게 정확히 알리기 위해.
-    await load();
+    await load(0);
   }
 
   async function remove(id, btn) {
-    if (!window.confirm("이 댓글을 삭제할까요?")) return;
+    if (pendingDeletes.has(id) || !window.confirm("이 댓글을 삭제할까요?")) return;
     btn.disabled = true;
+    pendingDeletes.add(id);
     // RLS 에 걸리면 오류 없이 0건만 갱신되므로, 갱신된 행을 돌려받아 실제로 지워졌는지 확인한다.
     const { data, error } = await sb
       .from("comments")
       .update({ deleted_at: new Date().toISOString() })
       .eq("id", id)
       .select("id");
+    pendingDeletes.delete(id);
+    const item = listEl.querySelector(`[data-comment-id="${CSS.escape(id)}"]`);
     if (error || !data?.length) {
-      btn.disabled = false;
+      const currentButton = item?.querySelector(".comments__delete");
+      if (currentButton) currentButton.disabled = false;
       setError("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.");
       return;
     }
+    item?.remove();
     await load();
   }
 
@@ -216,6 +279,15 @@ function init(root) {
 
   formEl.addEventListener("submit", submit);
   bodyEl.addEventListener("input", updateCount);
+  retryEl.addEventListener("click", () => {
+    if (!loading) load();
+  });
+  prevEl.addEventListener("click", () => {
+    if (prevEl.getAttribute("aria-disabled") === "false") load(page - 1);
+  });
+  nextEl.addEventListener("click", () => {
+    if (nextEl.getAttribute("aria-disabled") === "false") load(page + 1);
+  });
 
   sb.auth.onAuthStateChange((event, next) => {
     // 최초 세션은 아래 초기화 블록이 이미 처리한다. 여기서 또 부르면 조회가 두 번 나간다.

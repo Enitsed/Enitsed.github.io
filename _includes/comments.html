@@ -12,8 +12,13 @@
          data-admin="{{ site.admin_user_id }}">
   <h2 class="mono-label">// comments</h2>
 
-  <p class="comments__status" id="comments-status" role="status">댓글을 불러오는 중…</p>
-  <ol class="comments__list" id="comments-list"></ol>
+  <p class="comments__status" id="comments-status" role="status" tabindex="-1">댓글을 불러오는 중…</p>
+  <button type="button" class="btn btn--ghost comments__retry" id="comments-retry" hidden>댓글 다시 불러오기</button>
+  <ol class="comments__list" id="comments-list" aria-busy="true"></ol>
+  <nav class="comments__pagination" id="comments-pagination" aria-label="댓글 페이지" hidden>
+    <button type="button" class="btn btn--ghost" id="comments-prev" aria-controls="comments-list">이전 댓글</button>
+    <button type="button" class="btn btn--ghost" id="comments-next" aria-controls="comments-list">다음 댓글</button>
+  </nav>
 
   <div class="comments__box" id="comments-signin" hidden>
     <p class="comments__hint">댓글을 쓰려면 로그인해 주세요. 표시 이름과 프로필 이미지만 사용합니다.</p>

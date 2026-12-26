@@ -5,9 +5,9 @@ layout: default
   <span class="hero__glow-a"></span>
   <span class="hero__glow-b"></span>
   <div class="hero__inner">
-    <p class="mono-label">$ whoami</p>
-    <h1 class="hero__title">Backend · DevOps<br><span class="grad-text">Smart Contract</span> Developer<span class="cursor">_</span></h1>
-    <p class="hero__desc">{{ site.description }}</p>
+    <p class="mono-label">정슬기 · SeulGi Jeong</p>
+    <h1 class="hero__title">Backend · DevOps<br><span class="grad-text">Smart Contract</span> Developer<span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="hero__desc">서비스 API와 AWS 인프라를 함께 설계하고 운영합니다. 배포를 자동화하고 운영 DB에서 분석 작업을 분리해, 서비스를 운영하는 데 드는 부담을 줄여 왔습니다.</p>
     <div class="hero__cta">
       <a class="btn btn--primary" href="{{ '/work/' | relative_url }}">View Work</a>
       <a class="btn" href="{{ '/about/' | relative_url }}">About Me</a>
@@ -15,27 +15,27 @@ layout: default
   </div>
 </section>
 
-<section class="section">
+<section class="section" aria-labelledby="selected-work">
   <div class="section-head">
-    <p class="mono-label">// selected work</p>
-    <a href="{{ '/work/' | relative_url }}">all →</a>
+    <h2 class="portfolio-section-title" id="selected-work">대표 프로젝트</h2>
+    <a href="{{ '/work/' | relative_url }}">전체 프로젝트 →</a>
   </div>
-  <div class="grid grid-2">
+  <div class="grid portfolio-grid portfolio-grid--featured">
     {% assign featured = site.data.projects | where: "featured", true %}
     {% for p in featured %}
-      {% include project-card.html project=p %}
+      {% include project-card.html project=p highlight_limit=1 tech_limit=4 %}
     {% endfor %}
   </div>
 </section>
 
-<section class="section">
+<section class="section" aria-labelledby="recent-posts">
   <div class="section-head">
-    <p class="mono-label">// from the blog</p>
-    <a href="{{ '/blog/' | relative_url }}">all →</a>
+    <h2 class="portfolio-section-title" id="recent-posts">최근 기술 글</h2>
+    <a href="{{ '/blog/' | relative_url }}">전체 글 →</a>
   </div>
   {% for post in site.posts limit: 3 %}
     <a class="post-row" href="{{ post.url | relative_url }}">
-      <span class="post-row__title">{{ post.title }}</span>
+      <span class="post-row__title">{{ post.title | escape }}</span>
       <span class="post-row__date">{{ post.date | date: "%Y.%m" }}</span>
     </a>
   {% endfor %}

@@ -1,0 +1,179 @@
+.blog-tools {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+  justify-items: start;
+}
+
+.blog-search:not([hidden]) {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 11rem) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.blog-search__field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.blog-search__field label { font-size: 0.875rem; }
+
+.blog-search__field input,
+.blog-search__field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $surface;
+  color: $heading;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.blog-search__field input::placeholder { color: $muted; }
+
+.blog-search button,
+[data-blog-search-results] button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.blog-search__status { margin: 0 0 10px; color: $muted; }
+
+.blog-search__results,
+.compact-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.blog-search__results li { border-bottom: 1px solid $border; }
+.blog-search__results .post-row { border-bottom: 0; }
+.blog-search__results a:has(+ p) { padding-bottom: 0; }
+.blog-search__results p { margin: 4px 0 14px; color: $muted; overflow-wrap: anywhere; }
+[data-search-more] { margin-top: 20px; }
+
+.post-item__title,
+.post-item__excerpt,
+.post-item__tags,
+.post-row__title,
+.tag-section__title,
+.tag-chip__name,
+.post__title,
+.post__body { overflow-wrap: anywhere; }
+
+.post__meta { margin-bottom: 12px; }
+.post__tags { margin-bottom: 24px; }
+.post__tags a { color: $blue; }
+
+.post__body { min-width: 0; }
+.post__body :is(h2, h3, h4)[id] { scroll-margin-top: 88px; }
+
+.post-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.post-table table { border-collapse: collapse; }
+.post-table :is(th, td) { padding: 8px 12px; border: 1px solid $border; min-width: 6rem; }
+.post-table th { background: $surface; color: $heading; text-align: start; }
+
+.post-progress {
+  position: fixed;
+  top: 61px;
+  inset-inline: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.post-progress span {
+  display: block;
+  height: 3px;
+  background: $blue;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.post__sidebar { min-width: 0; }
+
+.post-toc {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $surface;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.post-toc summary { color: $heading; font-weight: 600; cursor: pointer; }
+.post-toc ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.post-toc a { display: block; padding: 4px 0; color: $text; }
+.post-toc a[aria-current] { color: $blue; text-decoration: underline; }
+.post-toc__level-3 { padding-inline-start: 12px; }
+.post-toc__level-4 { padding-inline-start: 24px; }
+
+.post-code { position: relative; }
+.post-code pre { padding-top: 49px; }
+
+.post-code__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  border: 1px solid $border;
+  border-radius: 6px;
+  background: $bg;
+  color: $heading;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.post-code__copy:hover { border-color: $blue; }
+
+.post-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.related-posts { margin-top: 32px; }
+.related-posts h2 { margin: 0; font-size: 1.2rem; }
+.related-posts__status { margin: 10px 0; color: $muted; }
+.related-posts button { cursor: pointer; }
+
+@media (max-width: 560px) {
+  .blog-search:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto; }
+  .blog-search__field:first-child { grid-column: 1 / -1; }
+  .post-item__head { flex-wrap: wrap; gap: 4px 12px; }
+  .post-item__title { flex-basis: 100%; }
+}
+
+@media (min-width: 900px) {
+  .post__reading-layout:has(.post__sidebar:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+    gap: 24px;
+  }
+
+  .post__sidebar:not([hidden]) {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 88px;
+    align-self: start;
+  }
+
+  .post__sidebar:not([hidden]) + .post__body { grid-column: 1; grid-row: 1; }
+  .post-toc { max-height: calc(100vh - 112px); overflow-y: auto; }
+}

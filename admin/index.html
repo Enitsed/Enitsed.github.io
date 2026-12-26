@@ -35,9 +35,10 @@ robots: noindex, nofollow
       <button type="button" class="btn btn--ghost" data-provider="google">Google로 로그인</button>
       {%- endif %}
     </div>
+    <p class="admin__msg" id="admin-signin-msg" role="status" hidden></p>
   </div>
 
-  <form class="admin__form" id="admin-form" hidden>
+  <form class="admin__form" id="admin-form" autocomplete="off" hidden>
     <div class="admin__me">
       <span id="admin-me-name"></span>
       <button type="button" class="comments__signout" id="admin-signout">로그아웃</button>
@@ -46,8 +47,13 @@ robots: noindex, nofollow
     <label for="admin-title">제목</label>
     <input type="text" id="admin-title" name="title" maxlength="120" required>
 
-    <label for="admin-slug">슬러그 <span class="admin__note">영문 소문자·숫자·하이픈만. 제목의 영문·숫자로 자동 생성되며, 한글 제목이면 직접 입력하세요.</span></label>
-    <input type="text" id="admin-slug" name="slug" maxlength="120" pattern="[a-z0-9\-]+" required>
+    <label for="admin-slug">슬러그</label>
+    <input type="text" id="admin-slug" name="slug" maxlength="120" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" aria-describedby="admin-slug-help" autocapitalize="none" spellcheck="false" required>
+    <p class="admin__note" id="admin-slug-help">
+      글 주소에 쓰입니다. 영문 소문자와 숫자로 최대 120자까지 입력하고, 단어 사이는 하이픈 하나로 구분하세요.
+      <code>tags</code>와 <code>page2</code>처럼 <code>page</code> 뒤에 숫자가 오는 값은 예약되어 있습니다.
+      제목에서 슬러그가 생성되지 않으면 직접 입력해 주세요.
+    </p>
 
     <label for="admin-tags">태그 <span class="admin__note">쉼표로 구분</span></label>
     <input type="text" id="admin-tags" name="tags" maxlength="200">
@@ -58,10 +64,39 @@ robots: noindex, nofollow
     <label for="admin-body">본문 (마크다운)</label>
     <textarea id="admin-body" name="body" rows="18" required></textarea>
 
+    <details class="admin__panel" id="admin-preview">
+      <summary>마크다운 미리보기</summary>
+      <p class="admin__note">제목, 목록, 인용, 강조와 코드의 기본 서식을 표시합니다. 링크·이미지·HTML은 텍스트로 표시합니다.</p>
+      <div class="admin__preview post__body" id="admin-preview-content"></div>
+    </details>
+
     <div class="admin__actions">
+      <button type="button" class="btn btn--ghost" id="admin-draft-save">초안 파일 저장</button>
+      <button type="button" class="btn btn--ghost" id="admin-draft-open">초안 파일 불러오기</button>
+      <input type="file" id="admin-draft-file" accept=".json,application/json" hidden>
       <button type="submit" class="btn btn--primary" id="admin-submit">발행</button>
     </div>
+    <p class="admin__note">초안을 보관하려면 페이지를 닫거나 로그아웃하기 전에 파일로 저장하세요.</p>
     <p class="admin__msg" id="admin-msg" role="status" hidden></p>
+
+    <details class="admin__panel">
+      <summary>기존 글 수정</summary>
+      <p class="admin__note">수정할 글을 선택하면 GitHub의 원문 편집기가 새 탭에 열립니다.</p>
+      <ul class="admin__post-list">
+        {%- for post in site.posts %}
+          {%- assign segments = post.path | split: '/' -%}
+          {%- capture source_path -%}
+            {%- for segment in segments -%}
+              {%- unless forloop.first -%}/{%- endunless -%}
+              {{- segment | url_encode | replace: '+', '%20' -}}
+            {%- endfor -%}
+          {%- endcapture %}
+          <li><a href="https://github.com/Enitsed/Enitsed.github.io/edit/master/{{ source_path }}" target="_blank" rel="noopener">{{ post.title | escape }}</a></li>
+        {%- else %}
+          <li>발행된 글이 없습니다.</li>
+        {%- endfor %}
+      </ul>
+    </details>
   </form>
   <script type="module" src="{{ '/assets/js/admin.js' | relative_url }}"></script>
   {%- endunless -%}

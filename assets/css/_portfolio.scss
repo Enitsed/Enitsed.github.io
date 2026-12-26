@@ -1,0 +1,120 @@
+.portfolio-section-title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.portfolio-section-title + a {
+  font-family: $sans;
+  margin-inline-start: 12px;
+}
+
+.portfolio-grid > * { min-width: 0; }
+
+@media (min-width: 640px) {
+  .portfolio-grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 880px) {
+  .portfolio-grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.hero__cta { flex-wrap: wrap; }
+
+.hero__desc,
+.project-card .card__body,
+.project-detail {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.project-card:hover { transform: none; }
+.project-card:focus-within { border-color: $blue; }
+.project-card__accent { height: 4px; }
+
+.project-card .card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.project-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.project-card__header .mono-label { white-space: nowrap; }
+.project-card .card__role { margin-top: 3px; }
+
+.project-card__highlights {
+  margin: 0 0 16px;
+  padding-inline-start: 18px;
+  color: $heading;
+  font-size: 0.9rem;
+}
+
+.project-card__highlights li + li { margin-top: 4px; }
+.project-card__highlights li::marker { color: $blue; }
+
+.project-card .card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: auto;
+}
+
+.project-card .card__links a {
+  margin-right: 0;
+  padding: 4px 0;
+  font-family: $sans;
+  font-weight: 600;
+}
+
+.project-card a:focus-visible,
+.project-detail a:focus-visible {
+  outline: 2px solid $blue;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.project-detail { max-width: 720px; }
+
+.project-detail__header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid $border;
+}
+
+.project-detail__header h1 {
+  margin: 12px 0;
+  font-size: clamp(1.85rem, 4vw, 2.8rem);
+}
+
+.project-detail__back { font-size: 0.9rem; }
+.project-detail__lead { margin: 0; font-size: 1.1rem; }
+
+.project-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 20px 0;
+  font-size: 0.9rem;
+}
+
+.project-detail__meta dt { color: $muted; }
+.project-detail__meta dd { margin: 2px 0 0; color: $heading; }
+.project-detail__header .card__tech { margin: 0; }
+
+.project-detail__reading {
+  margin-top: 32px;
+  padding: 20px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+}
+
+.project-detail__reading h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.project-detail__reading ul { list-style: none; margin: 0; padding: 0; }
+.project-detail__reading li + li { border-top: 1px solid $border; padding-top: 12px; margin-top: 12px; }
+.project-detail__reading p { margin: 4px 0 0; color: $muted; font-size: 0.9rem; }
