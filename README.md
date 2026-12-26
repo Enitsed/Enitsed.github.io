@@ -43,6 +43,23 @@ node script/render-share.cjs   # assets/img/og-default.png
 
 발행 함수는 브랜치의 파일명을 기준으로 중복을 확인한다. 직접 Git으로 추가한 글에 별도의 `slug`나 `permalink`를 설정하면 파일명만으로는 충돌을 알 수 없다. 날짜가 바뀌는 시점의 동시 발행이나 직접 푸시 역시 사전 검사와 커밋 사이에 끼어들 수 있다. 이때는 아래 빌드 검사를 통해 실제 출력 경로를 확인한다.
 
+## 매일 발행 확인
+
+Claude의 글 작성 예약과 별도로 [Check daily blog publication](https://github.com/Enitsed/Enitsed.github.io/actions/workflows/check-daily-post.yml)이 매일 한국 시간 오전 9시 37분에 실행된다. GitHub Actions 사정에 따라 늦어질 수 있다. 점검 코드 변경을 `master`에 푸시하거나 Actions에서 `master`를 선택해 수동 실행해도 같은 검사를 한다.
+
+- 한국 시간 기준 최근 7일을 확인한다. 오전 8시 전에는 어제까지, 그 이후에는 오늘까지 검사한다. 날짜별로 `_posts/YYYY-MM-DD-slug.md` 형식의 글이 하나 이상 있어야 한다. 슬러그는 영문 소문자와 숫자를 하이픈으로 연결한다.
+- 날짜별 글이 `master`에 있는지 확인하고, 각 글의 날짜와 주소를 공개 검색 목록과 대조한다. 실제 페이지의 HTTP 응답, 글 본문 영역과 대표 주소도 검사한다. 사이트 응답이 늦으면 30초, 60초 뒤에 다시 확인한다.
+- 누락 시 실행 요약에 날짜와 실패 원인이 표시된다. 이메일과 웹 알림은 [GitHub Actions 알림 설정](https://github.com/settings/notifications)을 따른다. 자동 재발행이나 브랜치 병합은 하지 않는다.
+
+글이 누락되면 먼저 해당 날짜의 작성 기록과 작업 브랜치를 확인한다. 동일한 글이 이미 공개됐는지 확인한 뒤 필요한 원문만 복원한다. 저장소에 글이 있다면 Pages 배포 결과와 검색 목록을 먼저 확인한다. 수정 후 위 워크플로에서 `Run workflow`로 다시 검사할 수 있다.
+
+로컬 검사는 현재 체크아웃의 커밋과 **공개 사이트**를 대조한다. 아직 커밋하지 않은 파일은 검사 대상에 포함되지 않는다. Python 3, Git, curl을 이용한다.
+
+```bash
+python -B -m unittest discover -s script -p test_check_daily_post.py
+python -B script/check_daily_post.py
+```
+
 ## 검증과 배포
 
 ```bash
