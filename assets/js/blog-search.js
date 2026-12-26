@@ -5,6 +5,7 @@
   const query = form.elements.q;
   const tag = form.elements.tag;
   const archive = document.querySelector('[data-blog-archive]');
+  const discovery = document.querySelector('[data-journal-discovery]');
   const results = document.querySelector('[data-blog-search-results]');
   const list = results.querySelector('.blog-search__results');
   const status = results.querySelector('[role="status"]');
@@ -15,6 +16,7 @@
   let matches = [];
   let revision = 0;
   let timer;
+  let searchFailed = false;
 
   function loadPosts() {
     if (!request) {
@@ -38,22 +40,21 @@
   function makeResult(post) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    const title = document.createElement('span');
+    const title = document.createElement('h3');
     const date = document.createElement('time');
-    link.className = 'post-row';
+    link.className = 'journal-result__link';
     link.href = post.url;
-    title.className = 'post-row__title';
     title.textContent = post.title;
-    date.className = 'post-row__date';
+    date.className = 'journal-post-meta';
     date.dateTime = post.date;
     date.textContent = post.date.replaceAll('-', '.');
-    link.append(title, date);
-    item.append(link);
+    link.append(date, title);
     if (post.summary) {
       const summary = document.createElement('p');
       summary.textContent = post.summary;
-      item.append(summary);
+      link.append(summary);
     }
+    item.append(link);
     return item;
   }
 
@@ -85,6 +86,8 @@
 
     results.hidden = !active;
     archive.hidden = active;
+    if (discovery) discovery.hidden = active;
+    searchFailed = false;
     list.replaceChildren();
     retry.hidden = true;
     more.hidden = true;
@@ -103,6 +106,8 @@
       status.textContent = '검색 목록을 불러오지 못했습니다.';
       retry.hidden = false;
       archive.hidden = false;
+      if (discovery) discovery.hidden = false;
+      searchFailed = true;
     }
   }
 
@@ -127,6 +132,15 @@
   query.addEventListener('input', scheduleSearch);
   query.addEventListener('compositionend', scheduleSearch);
   tag.addEventListener('change', () => updateSearch());
+  discovery?.addEventListener('click', event => {
+    if (searchFailed) return;
+    const topic = event.target.closest('[data-search-tag]');
+    if (!topic || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    tag.value = topic.dataset.searchTag;
+    tag.focus();
+    updateSearch();
+  });
   retry.addEventListener('click', () => updateSearch());
   more.addEventListener('click', () => showMore(true));
   window.addEventListener('popstate', restoreSearch);

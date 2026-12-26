@@ -1,24 +1,30 @@
 - period: 2026.03 – 현재
   org: ㈜아이스크림키즈
   role: 백엔드/DevOps · 팀장
-  detail: 킨더보드(어린이집·유치원 교사 AI 어시스턴트) 개발. GitHub·Slack 연동 프로젝트 관리 자동화, GitLab CI/CD 배포 자동화.
+  detail: 교사용 AI 어시스턴트 킨더보드의 백엔드와 배포 환경을 맡았습니다. GitHub 이슈 상태를 Slack에 동기화하고 GitLab CI/CD로 서비스 배포를 자동화했습니다.
+  projects:
+    - { title: 킨더보드, url: /work/kinderboard/ }
 - period: 2025.04 – 2026.02
   org: ㈜핑거랩스
   role: 백엔드/DevOps · 팀장
-  detail: 광고 트래킹 인프라 정리로 비용 40% 절감, Apache Superset 기반 사업 데이터 시각화와 Read Replica ETL 파이프라인 구축. 네고홈 API·배포 환경 구성.
+  detail: 광고 트래킹 인프라 비용을 기존 대비 40% 이상 줄였습니다. 운영 DB와 분석 경로를 분리해 Superset으로 사업 지표를 시각화하고, 네고홈의 도메인 API와 배포 환경을 구축했습니다.
+  projects:
+    - { title: 사업 데이터 시각화 · 인프라 정리, url: /work/business-data/ }
 - period: 2024.09 – 2025.04
   org: ㈜하이퍼코퍼레이션
   role: 백엔드/DevOps · 팀장
-  detail: 하이퍼라이프케어 신규 개발. PHP→TypeScript 포팅, AWS Cognito 인증 전환, RDS Blue-Green 무중단 업그레이드.
+  detail: 하이퍼라이프케어의 PHP 코드를 TypeScript로 옮기고, 회원 인증을 AWS Cognito로 전환했습니다. RDS는 Blue-Green 방식으로 서비스 중단 없이 업그레이드했습니다.
 - period: 2022.02 – 2024.09
   org: ㈜핑거랩스
   role: 백엔드/DevOps·스마트컨트랙트 · 선임 매니저/팀장
-  detail: 엑스클루시브(NFT 스트리밍), 선미야클럽·페이버릿·페이버스테이션(NFT/온체인), 클레이튼 CN 노드 운영·거버넌스 참여.
+  detail: 엑스클루시브의 유료 스트리밍 API를 설계하고 EKS에서 ECS로 무중단 전환했습니다. 선미야클럽과 페이버릿·페이버스테이션의 온체인 기능을 개발하고 클레이튼 합의 노드를 운영했습니다.
+  projects:
+    - { title: 엑스클루시브, url: /work/xclusive/ }
 - period: 2020.08 – 2022.01
   org: 케이제이글로비스 · 태그앤유니버스 · 핀스프로토콜
   role: 백엔드/스마트컨트랙트
-  detail: PeriFinance DeFi DEX·Oracle 컨트랙트 개발·운영.
+  detail: PeriFinance의 DeFi 거래와 Oracle 스마트컨트랙트를 개발하고 운영했습니다.
 - period: 2018.03 – 2019.08
   org: ㈜크루메이트
   role: 백엔드/서버개발
-  detail: CJ Cookit 신규 서비스(Spring) 마이페이지 개발·유지보수.
+  detail: Spring 기반 CJ Cookit 신규 서비스의 마이페이지를 개발하고 유지보수했습니다.

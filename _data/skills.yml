@@ -1,12 +1,15 @@
-- group: Language
-  items: [TypeScript, JavaScript, Java, Kotlin, Solidity, Python]
-- group: Backend
-  items: ["Node.js", NestJS, Express, Fastify, Spring, TypeORM, Prisma]
-- group: Data
-  items: [MySQL, PostgreSQL, Redis, "Apache Superset", ETL]
-- group: DevOps
-  items: [AWS, GCP, Docker, Kubernetes, "GitHub Actions", "GitLab CI", Jenkins, "AWS CDK"]
-- group: Observability
+- group: 백엔드 설계
+  detail: 서비스 도메인 모델과 API 설계, 레거시 서비스 전환
+  items: [TypeScript, JavaScript, "Node.js", NestJS, Express, Fastify, Java, Kotlin, Spring, TypeORM, Prisma]
+- group: 데이터와 분석
+  detail: 운영 DB와 분석 부하 분리, 데이터 적재와 지표 시각화
+  items: [MySQL, PostgreSQL, Redis, ETL, "Apache Superset", Python]
+- group: 인프라와 배포
+  detail: 서비스 이전, 배포 자동화, 운영 비용과 복잡도 관리
+  items: [AWS, GCP, Docker, Kubernetes, ECS, "GitHub Actions", "GitLab CI/CD", Jenkins, "AWS CDK"]
+- group: 모니터링
+  detail: 서비스와 온체인 지표 수집·시각화
   items: [Grafana, Prometheus, OpenTelemetry]
-- group: Blockchain
-  items: [Solidity, "ERC721", "ERC-4337", DeFi, TheGraph, "CN Node"]
+- group: 온체인 개발과 운영
+  detail: 스마트컨트랙트 개발·운영, 이벤트 인덱싱, 지갑 연동
+  items: [Solidity, ERC721, "ERC-4337", DeFi, The Graph, "CN Node"]

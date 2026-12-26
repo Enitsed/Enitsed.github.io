@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #101a2b;
+  --surface-raised: #142138;
+  --surface-hover: #1a2a43;
+  --border: #283950;
+  --text: #c3cee0;
+  --muted: #98aac3;
+  --heading: #f1f5fc;
+  --blue: #8db8ff;
+  --accent-soft: #183156;
+  --button-bg: #92baff;
+  --button-text: #0d1c36;
+  --nav-bg: rgba(11, 17, 32, .94);
+  --code-bg: #0d1627;
+  --code-text: #d7e2f6;
+  --code-border: #344866;
+  --inline-code: #f1a8d4;
+  --hero-glow: rgba(66, 124, 222, .15);
+  --feature-border: #3c6092;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-raised: #edf3fc;
+  --surface-hover: #e4edfb;
+  --border: #ced8e8;
+  --text: #30415a;
+  --muted: #52647d;
+  --heading: #12213a;
+  --blue: #214e9b;
+  --accent-soft: #dfebff;
+  --button-bg: #214e9b;
+  --button-text: #ffffff;
+  --nav-bg: rgba(246, 248, 252, .95);
+  --inline-code: #9b285f;
+  --hero-glow: rgba(66, 124, 222, .09);
+  --feature-border: #a3bfea;
+}
+
+.post__body pre .p, .post__body pre .pi { color: var(--code-text); }
+
+[data-theme="light"] {
+  .post-item__tags li, .timeline__role, .tag-chip, .tag-section__title { color: #873377; }
+  .tag-chip:hover { color: $heading; }
+  .admin__msg--ok { color: #176940; }
+  .admin__msg--err, .comments__error, .comments__delete:hover { color: #9b285f; }
+  .stars__stars { color: #87500a; }
+  .stars__row { border-color: var(--border); }
+  .stars__crumb button:hover, .stars__node:hover, .stars__row:hover { background: var(--surface-hover); }
+}

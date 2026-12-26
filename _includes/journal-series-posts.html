@@ -1,0 +1,14 @@
+<ol class="journal-series__posts">
+  {% for entry in include.series.posts %}
+    {% assign series_post = site.posts | where: "url", entry.url | first %}
+    {% if series_post %}
+      <li>
+        {% if include.current == series_post.url %}
+          <span aria-current="page">{{ entry.title | escape }} <span class="journal-series__current">읽는 중</span></span>
+        {% else %}
+          <a data-series-post href="{{ series_post.url | relative_url }}">{{ entry.title | escape }}</a>
+        {% endif %}
+      </li>
+    {% endif %}
+  {% endfor %}
+</ol>

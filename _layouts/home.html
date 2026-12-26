@@ -1,42 +1,61 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <span class="hero__glow-a"></span>
-  <span class="hero__glow-b"></span>
-  <div class="hero__inner">
-    <p class="mono-label">정슬기 · SeulGi Jeong</p>
-    <h1 class="hero__title">Backend · DevOps<br><span class="grad-text">Smart Contract</span> Developer<span class="cursor" aria-hidden="true">_</span></h1>
-    <p class="hero__desc">서비스 API와 AWS 인프라를 함께 설계하고 운영합니다. 배포를 자동화하고 운영 DB에서 분석 작업을 분리해, 서비스를 운영하는 데 드는 부담을 줄여 왔습니다.</p>
-    <div class="hero__cta">
-      <a class="btn btn--primary" href="{{ '/work/' | relative_url }}">View Work</a>
-      <a class="btn" href="{{ '/about/' | relative_url }}">About Me</a>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero__content">
+    <p class="home-hero__eyebrow" lang="en">Backend Engineering <span>·</span> DevOps</p>
+    <h1 id="home-title">정슬기 <span lang="en">SeulGi Jeong</span></h1>
+    <p class="home-hero__role">백엔드 개발자 · 팀장</p>
+    <p class="home-hero__intro">TypeScript로 서비스 API를 만들고 AWS에서 운영합니다. 배포를 자동화하고, 운영 DB에서 분석 작업을 분리해 서비스 부하를 줄여 왔습니다.</p>
+    <div class="home-hero__actions">
+      <a class="btn home-hero__primary" href="#selected-work">대표 사례 <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="{{ '/about/' | relative_url }}">경력 보기 <span aria-hidden="true">→</span></a>
+      {% assign github = site.data.social | where: "name", "GitHub" | first %}
+      {% if github %}<a class="home-hero__github" href="{{ github.url }}">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
     </div>
   </div>
+  <figure class="home-hero__figure">
+    <img src="{{ '/assets/img/data-pipeline.svg' | relative_url }}" width="540" height="330" alt="읽기 복제본에서 ETL을 거쳐 분석 DB에 데이터를 적재하고 Superset 대시보드로 시각화하는 흐름">
+    <figcaption><a href="{{ '/work/business-data/' | relative_url }}">사업 데이터 파이프라인 <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>
 </section>
 
-<section class="section" aria-labelledby="selected-work">
+<dl class="home-impact" aria-label="주요 경력과 성과">
+  <div><dt>백엔드 개발·운영 경력</dt><dd>7년 이상</dd></div>
+  <div><dt>광고 트래킹 인프라 비용 절감</dt><dd>40% 이상</dd></div>
+  <div><dt>EKS → ECS 인프라 전환</dt><dd>무중단 전환</dd></div>
+</dl>
+
+<section class="section home-work" aria-labelledby="selected-work">
   <div class="section-head">
     <h2 class="portfolio-section-title" id="selected-work">대표 프로젝트</h2>
-    <a href="{{ '/work/' | relative_url }}">전체 프로젝트 →</a>
+    <a href="{{ '/work/' | relative_url }}">전체 프로젝트 <span aria-hidden="true">→</span></a>
   </div>
   <div class="grid portfolio-grid portfolio-grid--featured">
     {% assign featured = site.data.projects | where: "featured", true %}
+    {% assign lead_url = '/work/business-data/' %}
+    {% assign lead_project = featured | where: "case_study", lead_url | first %}
+    {% if lead_project %}
+      {% include project-card.html project=lead_project highlight_limit=2 tech_limit=4 lead=true %}
+    {% endif %}
     {% for p in featured %}
-      {% include project-card.html project=p highlight_limit=1 tech_limit=4 %}
+      {% unless p.case_study == lead_url %}
+        {% include project-card.html project=p highlight_limit=1 tech_limit=3 %}
+      {% endunless %}
     {% endfor %}
   </div>
 </section>
 
-<section class="section" aria-labelledby="recent-posts">
+<section class="section home-journal" aria-labelledby="recent-posts">
   <div class="section-head">
     <h2 class="portfolio-section-title" id="recent-posts">최근 기술 글</h2>
-    <a href="{{ '/blog/' | relative_url }}">전체 글 →</a>
+    <a href="{{ '/blog/' | relative_url }}">전체 글 <span aria-hidden="true">→</span></a>
   </div>
   {% for post in site.posts limit: 3 %}
     <a class="post-row" href="{{ post.url | relative_url }}">
       <span class="post-row__title">{{ post.title | escape }}</span>
-      <span class="post-row__date">{{ post.date | date: "%Y.%m" }}</span>
+      <time class="post-row__date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m" }}</time>
+      <span class="post-row__arrow" aria-hidden="true">↗</span>
     </a>
   {% endfor %}
 </section>

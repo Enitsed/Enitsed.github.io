@@ -1,24 +1,24 @@
 // ── 색상 토큰 ──
-$bg:      #0d1117;
-$surface: #161b22;
-$border:  #30363d;
-$text:    #c9d1d9;
-$muted:   #8b949e;
-$heading: #e6edf3;
+$bg:      var(--bg);
+$surface: var(--surface);
+$border:  var(--border);
+$text:    var(--text);
+$muted:   var(--muted);
+$heading: var(--heading);
 
-$blue:   #58a6ff;
+$blue:   var(--blue);
 $purple: #a855f7;
 $green:  #3fb950;
 $pink:   #ec4899;
 $orange: #fb923c;
 
 // ── 폰트 ──
-$sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$sans: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 $mono: "JetBrains Mono", "SF Mono", Consolas, Menlo, monospace;
 
 // ── 레이아웃 ──
 $radius: 14px;
-$maxw: 960px;
+$maxw: 1120px;
 
 // ── 그라데이션 이름 → 색 ──
 @mixin gradient($name) {

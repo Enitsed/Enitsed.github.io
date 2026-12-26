@@ -1,11 +1,14 @@
 {% assign post = include.post %}
 <article class="post-item">
   <a class="post-item__link" href="{{ post.url | relative_url }}">
-    <div class="post-item__head">
-      <h2 class="post-item__title">{{ post.title | escape }}</h2>
+    <div class="journal-post-meta">
       <time class="post-item__date mono-label" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{% include reading-time.html content=post.content %}</span>
     </div>
-    {% if post.excerpt %}<p class="post-item__excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</p>{% endif %}
+    <h3 class="post-item__title">{{ post.title | escape }}</h3>
+    {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
+    {% if summary != empty %}<p class="post-item__excerpt">{{ summary | truncate: 300 | escape_once }}</p>{% endif %}
   </a>
   {% if post.tags and post.tags != empty %}
   <ul class="post-item__tags">

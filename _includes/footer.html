@@ -5,8 +5,8 @@
         <a href="{{ s.url }}"{% unless s.url contains 'mailto' %} target="_blank" rel="noopener"{% endunless %}>{{ s.name }}</a>
       {% endfor %}
     </div>
-    <p class="mono-label">
-      © {{ 'now' | date: "%Y" }} {{ site.author }} · built with Jekyll ·
+    <p class="footer__legal">
+      <span>© {{ 'now' | date: "%Y" }} {{ site.author }}</span>
       <a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a>
     </p>
   </div>

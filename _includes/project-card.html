@@ -1,13 +1,12 @@
 {% assign p = include.project %}
-<article class="card project-card">
-  <div class="project-card__accent grad--{{ p.gradient | default: 'blue-purple' }}" aria-hidden="true"></div>
+<article class="card project-card{% if include.lead %} project-card--lead{% endif %}">
   <div class="card__body">
     <div class="project-card__header">
       <h3 class="card__title">{{ p.title | escape }}</h3>
       {% if p.year %}<span class="mono-label">{{ p.year }}</span>{% endif %}
     </div>
-    {% if p.role %}<p class="card__role mono-label">{{ p.role | escape }}</p>{% endif %}
-    <p class="card__desc">{{ p.description | escape }}</p>
+    {% comment %} Keep the company prefix attached to its name with a word joiner. {% endcomment %}
+    {% if p.role %}<p class="card__role mono-label">{{ p.role | escape | replace: '㈜', '㈜&#8288;' }}</p>{% endif %}
     {% if p.highlights and p.highlights.size > 0 %}
     {% assign highlight_limit = include.highlight_limit | default: p.highlights.size %}
     <ul class="project-card__highlights" aria-label="주요 성과">
@@ -16,6 +15,7 @@
       {% endfor %}
     </ul>
     {% endif %}
+    <p class="card__desc">{{ p.description | escape }}</p>
     {% if p.tech %}
     {% assign tech_limit = include.tech_limit | default: p.tech.size %}
     {% assign remaining_tech = p.tech.size | minus: tech_limit %}

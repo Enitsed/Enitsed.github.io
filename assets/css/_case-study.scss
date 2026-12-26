@@ -1,0 +1,129 @@
+.project-detail {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.project-detail .project-detail__header {
+  padding: clamp(20px, 5vw, 44px);
+  background: $surface;
+  border: 1px solid $border;
+  border-top: 3px solid $blue;
+  border-radius: $radius;
+}
+
+.project-detail .project-detail__header h1 {
+  margin: 16px 0;
+  line-height: 1.2;
+}
+
+.project-detail__outcome {
+  max-width: 46ch;
+  margin: 0 0 12px;
+  color: $blue;
+  font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.project-detail .project-detail__lead {
+  max-width: 58ch;
+  color: $text;
+}
+
+.project-detail .project-detail__body {
+  line-height: 1.8;
+}
+
+.project-detail__body > :where(p, h2, h3, ul, ol) {
+  max-width: 68ch;
+}
+
+.project-detail__body > h2 {
+  line-height: 1.35;
+}
+
+.project-detail .case-flow {
+  margin: 28px 0;
+  padding: clamp(16px, 3vw, 24px);
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+}
+
+.project-detail .case-flow figcaption {
+  margin-bottom: 16px;
+  color: $heading;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.project-detail .case-flow__lane + .case-flow__lane {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid $border;
+}
+
+.project-detail .case-flow__lane h3 {
+  margin: 0 0 8px;
+  color: $text;
+  font-size: 0.9rem;
+}
+
+.project-detail .case-flow__steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-detail .case-flow__steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px;
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+
+.project-detail .case-flow__steps li + li::before {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: -1.2rem;
+  width: 0.75rem;
+  height: 0.65rem;
+  background: $blue;
+  clip-path: polygon(0 40%, 64% 40%, 64% 0, 100% 50%, 64% 100%, 64% 60%, 0 60%);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.project-detail .case-flow__steps strong {
+  color: $heading;
+  font-size: 0.95rem;
+}
+
+.project-detail .case-flow__steps span {
+  color: $muted;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 619px) {
+  .project-detail .case-flow__steps {
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    gap: 1.2rem;
+  }
+
+  .project-detail .case-flow__steps li + li::before {
+    top: -0.95rem;
+    inset-inline-start: calc(50% - 0.375rem);
+    transform: rotate(90deg);
+  }
+}

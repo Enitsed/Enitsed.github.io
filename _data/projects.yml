@@ -1,10 +1,10 @@
 - title: 킨더보드 (Kinderboard)
   role: 백엔드/DevOps · 팀장 · ㈜아이스크림키즈
-  description: 어린이집·유치원 교사를 위한 AI 어시스턴트 앱의 백엔드와 배포 환경을 맡았습니다.
+  description: 어린이집·유치원 교사용 AI 어시스턴트의 백엔드와 배포 환경을 맡았습니다.
   tech: [TypeScript, "GitLab CI/CD", Docker, Slack API, "GitHub API"]
   highlights:
-    - GitHub 프로젝트·Slack 연동으로 프로젝트 관리 툴 자동화
-    - GitLab CI/CD 기반 서비스 배포 자동화
+    - GitHub 이슈 상태를 Slack 원문 메시지에 동기화
+    - GitLab CI/CD 파이프라인으로 서비스 배포 자동화
   gradient: green-blue
   featured: true
   case_study: /work/kinderboard/
@@ -12,12 +12,12 @@
 
 - title: 사업 데이터 시각화 · 인프라 정리
   role: 백엔드/DevOps · 팀장 · ㈜핑거랩스
-  description: 운영 서비스의 결제·가입자 데이터를 사업 지표 대시보드로 시각화했습니다.
+  description: 운영 DB와 분석 경로를 분리하고 광고 트래킹 인프라를 정리했습니다.
   tech: [TypeScript, "Apache Superset", MySQL, AWS, ETL]
   highlights:
-    - 광고 트래킹 인프라 분석·정리로 기존 대비 40% 이상 비용 절감
-    - Read Replica → 별도 DB ETL 파이프라인으로 운영 DB 부하 없이 지표 적재
-    - Active Users·매출·사용자 분포(성별·연령) 시각화
+    - 광고 트래킹 인프라 비용 기존 대비 40% 이상 절감
+    - Read Replica에서 별도 분석 DB로 적재해 지표 조회 부하 분리
+    - Superset에서 활성 사용자·매출·성별 및 연령별 분포 시각화
   gradient: blue-purple
   featured: true
   case_study: /work/business-data/
@@ -25,11 +25,11 @@
 
 - title: 엑스클루시브 (Xclusive)
   role: 백엔드/서버개발 · 팀장 · ㈜핑거랩스
-  description: NFT(ERC721)로 접근 권한을 확인하는 스트리밍 플랫폼의 API와 데이터 모델을 설계했습니다.
+  description: NFT 보유 여부로 유료 콘텐츠 접근 권한을 확인하는 스트리밍 플랫폼의 API와 데이터 모델을 설계했습니다.
   tech: [TypeScript, Express, "AWS (EKS/ECS)", Docker, "GitHub Actions", MySQL, Redis, Grafana, Prometheus, OpenTelemetry, "AWS CDK"]
   highlights:
-    - EKS→ECS 무중단 전환으로 인프라 복잡도 해소 및 비용 절감
-    - S3+Lambda+MediaConvert 자동 트랜스코딩, CloudFront Signed Cookie 유료 접근 제어
+    - 서비스 중단 없이 EKS에서 ECS로 이전해 운영 복잡도와 비용을 줄임
+    - 영상 트랜스코딩 자동화 및 CloudFront 서명 쿠키 기반 유료 재생
     - Payletter·인앱 결제 연동과 환불 처리, 포인트 시스템 구축
   link: https://xclusive.market/ko
   gradient: purple-pink

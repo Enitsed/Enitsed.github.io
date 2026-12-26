@@ -1,0 +1,51 @@
+featured:
+  - url: /blog/transactional-outbox-pattern/
+    topic: Backend
+    title: 트랜잭셔널 아웃박스로 이벤트 전달하기
+    summary: DB 커밋과 이벤트 발행 사이에서 메시지가 사라지는 문제를 다룹니다.
+  - url: /blog/eks-to-ecs-migration/
+    topic: DevOps
+    title: EKS에서 ECS로 무중단 전환
+    summary: 운영 중인 서비스의 리소스를 옮기고 트래픽을 단계적으로 전환합니다.
+  - url: /blog/erc4337-social-login-wallet/
+    topic: Blockchain
+    title: ERC-4337 소셜 로그인 지갑
+    summary: 계정 추상화를 활용해 소셜 로그인으로 접근하는 스마트 지갑을 설계합니다.
+
+topics:
+  - title: Backend
+    tag: backend
+  - title: DevOps
+    tag: devops
+  - title: Database
+    tag: database
+  - title: Blockchain
+    tag: blockchain
+  - title: AI
+    tag: llm
+
+series:
+  - title: 실패해도 안전한 백엔드
+    posts:
+      - url: /blog/retry-timeout-budget-circuit-breaker/
+        title: 타임아웃 예산과 재시도
+      - url: /blog/idempotency-key-payment-api/
+        title: 멱등키로 중복 요청 처리하기
+      - url: /blog/transactional-outbox-pattern/
+        title: 트랜잭셔널 아웃박스로 이벤트 전달하기
+  - title: 컨테이너 빌드와 배포
+    posts:
+      - url: /blog/docker-build-cache-ci/
+        title: CI에서 Docker 빌드 캐시 쓰기
+      - url: /blog/graceful-shutdown-deploy-5xx/
+        title: 종료 신호와 커넥션 드레이닝
+      - url: /blog/eks-to-ecs-migration/
+        title: EKS에서 ECS로 무중단 전환
+  - title: LLM 기능의 설계와 검증
+    posts:
+      - url: /blog/llm-teacher-assistant/
+        title: 교사 업무를 돕는 LLM 어시스턴트
+      - url: /blog/llm-structured-output-json-schema/
+        title: JSON 스키마로 LLM 응답 구조화하기
+      - url: /blog/llm-prompt-regression-eval/
+        title: 프롬프트 회귀 평가를 CI에 넣기

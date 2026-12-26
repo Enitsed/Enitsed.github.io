@@ -1,0 +1,226 @@
+.career {
+  max-width: 960px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.career__header {
+  padding: clamp(20px, 5vw, 44px);
+  background: $surface;
+  border: 1px solid $border;
+  border-top: 3px solid $blue;
+  border-radius: $radius;
+}
+
+.career__header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.career__header h1 span {
+  display: inline-block;
+  color: $muted;
+  font-size: 0.48em;
+  font-weight: 500;
+  vertical-align: baseline;
+}
+
+.career__header p {
+  max-width: 65ch;
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+
+.career .career__role {
+  color: $blue;
+  font-weight: 600;
+}
+
+.career__header .career__role {
+  margin-bottom: 20px;
+}
+
+.career .career__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: $sans;
+  font-weight: 600;
+}
+
+.career a:focus-visible {
+  outline: 2px solid $blue;
+  outline-offset: 3px;
+}
+
+.career__section {
+  margin-top: clamp(32px, 7vw, 64px);
+}
+
+.career__section h2 {
+  margin: 0 0 20px;
+  font-size: 1.45rem;
+}
+
+.career ul,
+.career ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career .career__timeline {
+  margin-inline-start: 5px;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid $border;
+}
+
+.career__entry {
+  position: relative;
+  display: grid;
+  gap: 3px 24px;
+  padding: 0 0 22px;
+}
+
+.career__entry + .career__entry {
+  margin-top: 20px;
+}
+
+.career__entry:not(:last-child) {
+  border-bottom: 1px solid $border;
+}
+
+.career__entry:last-child {
+  padding-bottom: 0;
+}
+
+.career__entry::before {
+  position: absolute;
+  top: 0.42rem;
+  inset-inline-start: -26px;
+  width: 9px;
+  height: 9px;
+  background: $bg;
+  border: 2px solid $blue;
+  border-radius: 50%;
+  content: "";
+}
+
+.career__entry h3,
+.career__skill h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.career__entry p,
+.career__skill p {
+  margin: 0 0 6px;
+}
+
+.career__entry .career__period {
+  color: $muted;
+  font-family: $mono;
+  font-size: 0.82rem;
+}
+
+.career__project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.9rem;
+}
+
+.career__skills {
+  display: grid;
+  gap: 12px;
+}
+
+.career__skill {
+  padding: 16px;
+  min-width: 0;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+}
+
+.career__skill p {
+  color: $muted;
+  font-size: 0.9rem;
+}
+
+.career__skill ul,
+.career__contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.career__skill ul {
+  font-family: $mono;
+  font-size: 0.83rem;
+}
+
+@media (min-width: 640px) {
+  .career__entry { grid-template-columns: 156px minmax(0, 1fr); }
+  .career__entry .career__period { padding-top: 4px; }
+  .career__skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  .career {
+    color: #222;
+    margin-top: 0;
+    font-size: 10pt;
+  }
+
+  .career h1,
+  .career h2,
+  .career h3,
+  .career p,
+  .career .career__role,
+  .career .career__period,
+  .career h1 span,
+  .career a {
+    color: #222;
+  }
+
+  .career__header,
+  .career__skill {
+    padding: 10px 0;
+    background: transparent;
+    border: 0;
+    break-inside: avoid;
+  }
+
+  .career .career__download {
+    display: none;
+  }
+
+  .career__section {
+    margin-top: 16px;
+  }
+
+  .career__section h2 {
+    margin-bottom: 8px;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .career__entry {
+    padding-bottom: 8px;
+    break-inside: avoid;
+  }
+
+  .career__entry + .career__entry {
+    margin-top: 8px;
+  }
+
+  .career__entry::before {
+    background: #fff;
+    border-color: #555;
+  }
+}

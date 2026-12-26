@@ -6,6 +6,7 @@ layout: default
   <header class="project-detail__header">
     <a class="project-detail__back" href="{{ '/work/' | relative_url }}">← 전체 프로젝트</a>
     <h1>{{ page.title | escape }}</h1>
+    <p class="project-detail__outcome">{{ page.outcome | escape }}</p>
     <p class="project-detail__lead">{{ project.description | escape }}</p>
     <dl class="project-detail__meta">
       <div><dt>담당</dt><dd>{{ project.role | escape }}</dd></div>
@@ -18,12 +19,6 @@ layout: default
 
   <div class="project-detail__body post__body">
     {{ content }}
-    <h2>결과</h2>
-    <ul>
-      {% for highlight in project.highlights %}
-      <li>{{ highlight | escape }}</li>
-      {% endfor %}
-    </ul>
   </div>
 
   {% if page.related_posts %}

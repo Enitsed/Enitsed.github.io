@@ -1,0 +1,16 @@
+{% assign project_pages = site.pages | where: "layout", "project" %}
+{% capture linked_projects %}
+  {% for project in project_pages %}
+    {% assign matching_posts = project.related_posts | where: "url", page.url %}
+    {% if matching_posts.size > 0 %}
+      <li><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign linked_projects = linked_projects | strip %}
+{% if linked_projects != empty %}
+  <section class="journal-post-guide" aria-labelledby="post-projects-title">
+    <h2 id="post-projects-title">관련 프로젝트</h2>
+    <ul class="journal-projects">{{ linked_projects }}</ul>
+  </section>
+{% endif %}

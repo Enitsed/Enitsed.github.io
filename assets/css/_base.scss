@@ -1,6 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { background: $bg; }
 
 body {
   margin: 0;
@@ -16,6 +16,11 @@ h1, h2, h3, h4 { color: $heading; font-weight: 700; line-height: 1.2; }
 
 a { color: $blue; text-decoration: none; }
 a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid $blue;
+  outline-offset: 4px;
+}
 
 code, pre { font-family: $mono; }
 

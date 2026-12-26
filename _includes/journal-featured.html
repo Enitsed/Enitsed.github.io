@@ -1,0 +1,43 @@
+<div class="journal-discovery" data-journal-discovery>
+  <section aria-labelledby="featured-posts-title">
+    <h2 id="featured-posts-title">추천 글</h2>
+    <ul class="journal-featured">
+      {% for entry in site.data.journal.featured %}
+        {% assign featured_post = site.posts | where: "url", entry.url | first %}
+        {% if featured_post %}
+          <li>
+            <a href="{{ featured_post.url | relative_url }}">
+              <span class="journal-featured__topic">{{ entry.topic | escape }}</span>
+              <h3>{{ entry.title | escape }}</h3>
+              <p>{{ entry.summary | escape }}</p>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+
+  <div class="journal-discovery__guides">
+    <nav aria-labelledby="journal-topics-title">
+      <h2 id="journal-topics-title">주제별 탐색</h2>
+      <ul class="journal-topics">
+        {% for topic in site.data.journal.topics %}
+          {% if site.tags[topic.tag] %}
+            <li><a data-search-tag="{{ topic.tag | escape }}" href="{{ '/blog/tags/' | relative_url }}#{% include tag-anchor.html tag=topic.tag %}">{{ topic.title | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+    <section id="series" aria-labelledby="journal-series-title">
+      <h2 id="journal-series-title">시리즈</h2>
+      <div class="journal-series">
+        {% for series in site.data.journal.series %}
+          <details>
+            <summary>{{ series.title | escape }}</summary>
+            {% include journal-series-posts.html series=series %}
+          </details>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>

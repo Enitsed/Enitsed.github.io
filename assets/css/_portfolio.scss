@@ -1,10 +1,12 @@
 .portfolio-section-title {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -.045em;
 }
 
 .portfolio-section-title + a {
   font-family: $sans;
+  font-weight: 600;
   margin-inline-start: 12px;
 }
 
@@ -12,30 +14,34 @@
 
 @media (min-width: 640px) {
   .portfolio-grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-grid--featured .project-card--lead { grid-column: 1 / -1; }
 }
 
-@media (min-width: 880px) {
-  .portfolio-grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 960px) {
+  .portfolio-grid--featured { grid-template-columns: 1.45fr 1fr 1fr; }
+  .portfolio-grid--featured .project-card--lead { grid-column: auto; }
 }
 
-.hero__cta { flex-wrap: wrap; }
-
-.hero__desc,
 .project-card .card__body,
 .project-detail {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-.project-card:hover { transform: none; }
+.project-card:hover { transform: none; border-color: $border; }
+.project-card--lead,
+.project-card--lead:hover {
+  background: linear-gradient(145deg, var(--surface-raised), $surface 85%);
+  border-color: var(--feature-border);
+}
+.project-card--lead::before { content: ""; height: 2px; background: $blue; }
 .project-card:focus-within { border-color: $blue; }
-.project-card__accent { height: 4px; }
 
 .project-card .card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 18px;
+  padding: clamp(17px, 2.35vw, 25px);
 }
 
 .project-card__header {
@@ -46,13 +52,16 @@
 }
 
 .project-card__header .mono-label { white-space: nowrap; }
+.project-card .card__title { font-size: 1.22rem; letter-spacing: -.035em; }
 .project-card .card__role { margin-top: 3px; }
+.project-card .card__desc { color: $muted; }
 
 .project-card__highlights {
-  margin: 0 0 16px;
+  margin: 4px 0 12px;
   padding-inline-start: 18px;
   color: $heading;
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .project-card__highlights li + li { margin-top: 4px; }
@@ -77,6 +86,12 @@
   outline: 2px solid $blue;
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.work-index h1 {
+  margin: 0 0 clamp(26px, 5vw, 56px);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -.07em;
 }
 
 .project-detail { max-width: 720px; }

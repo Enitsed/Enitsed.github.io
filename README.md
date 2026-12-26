@@ -13,11 +13,25 @@ bundle exec jekyll serve                   # http://localhost:4000
 ## 콘텐츠 관리
 
 - 회사 프로젝트는 `_data/projects.yml`, 개인 프로젝트는 `_data/side_projects.yml`에 기록한다. `featured`는 홈 노출 여부, `highlights`는 카드에 표시할 성과다. 상세 사례는 `work/` 아래에 만들고 `case_study`로 연결한다.
-- 기술 스택과 경력은 `_data/skills.yml`과 `_data/timeline.yml`에서 관리한다.
+- 기술 스택과 경력은 `_data/skills.yml`과 `_data/timeline.yml`에서 관리한다. 타임라인의 `projects`는 해당 기간의 상세 사례로 연결된다.
+- 추천 글, 주제별 태그와 시리즈 순서는 `_data/journal.yml`에서 편집한다. 프로젝트 상세의 `related_posts`에 글 주소를 추가하면 해당 글에도 프로젝트 링크가 생긴다.
 - 글은 `_posts/YYYY-MM-DD-slug.md`로 작성한다. 글 주소와 댓글은 날짜를 제외한 슬러그를 공유한다. 한 번 발행한 슬러그는 유지하고 `tags`와 `page2` 같은 페이지 번호는 피한다.
 - 글의 제목, 요약과 태그는 빌드 시 `/blog/search.json`에 들어간다. 본문 소제목은 Markdown `##`, `###`로 작성한다.
 - Stars 목록은 `assets/data/starred.json`에서 갱신한다. `total`은 `repos` 길이, 각 저장소의 마지막 값은 `nodes`에 있는 분류 번호다. 새 데이터 반영 후 분류와 검색 결과를 함께 확인한다.
 - 스타일은 `assets/css/main.scss`가 불러오는 SCSS 파일에서 관리한다.
+
+## 이력서와 공유 이미지
+
+경력이나 기술을 수정한 뒤에는 이력서를 다시 생성한다. 홈의 데이터 흐름도나 공유 문구를 수정했다면 공유 이미지도 갱신한다. 생성한 두 파일은 저장소에 포함하며, 일반 Jekyll 빌드에는 Node.js가 필요하지 않다.
+
+별도 도구 폴더에 `playwright-core`를 설치하고 `NODE_PATH`를 그 폴더의 `node_modules`로 지정한다. 기본 브라우저는 Microsoft Edge다. Chrome을 사용할 때는 `BROWSER_CHANNEL=chrome`으로 설정한다. Ruby, Node.js와 한글 글꼴이 있는 환경에서 저장소 루트에서 실행한다.
+
+```bash
+node script/print-resume.cjs    # assets/resume.pdf
+node script/render-share.cjs   # assets/img/og-default.png
+```
+
+이력서는 A4 한 장에 맞춰져 있다. 상단 소개와 대표 프로젝트 링크는 생성 스크립트에 있으므로 경력 내용과 함께 확인한다. 브라우저에서 PDF의 한글과 링크, 공유 이미지의 1200×630 비율도 확인한다.
 
 ## 댓글과 글 발행
 

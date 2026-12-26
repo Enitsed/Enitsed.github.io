@@ -106,6 +106,10 @@
     const status = related.querySelector('[role="status"]');
     const list = related.querySelector('ul');
     const retry = related.querySelector('button');
+    const excludedUrls = new Set([related.dataset.postUrl]);
+    for (const link of post.querySelectorAll('[data-series-post]')) {
+      excludedUrls.add(link.getAttribute('href'));
+    }
 
     async function loadRelated() {
       section.hidden = false;
@@ -122,7 +126,7 @@
           for (const tag of entry.tags) frequencies.set(tag, (frequencies.get(tag) || 0) + 1);
         }
         // The search index places the newest posts first, which breaks equal-score ties.
-        const candidates = current ? posts.filter(entry => entry !== current).map(entry => {
+        const candidates = current ? posts.filter(entry => !excludedUrls.has(entry.url)).map(entry => {
           const shared = entry.tags.filter(tag => current.tags.includes(tag));
           const rarity = shared.reduce((score, tag) => score + posts.length - frequencies.get(tag), 0);
           return { entry, sharedCount: shared.length, rarity };

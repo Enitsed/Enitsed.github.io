@@ -3,11 +3,16 @@ layout: default
 title: Blog
 description: 정슬기의 개발 블로그 — 백엔드, 인프라, 스마트컨트랙트.
 ---
-<div class="section">
-  <h1>Blog</h1>
+<div class="section journal">
+  <header class="journal-header">
+    <div>
+      <h1>Blog</h1>
+      <p>백엔드, 인프라, 스마트컨트랙트를 설계하고 운영하며 배운 것들을 기록합니다.</p>
+    </div>
+    <a class="journal-feed" href="{{ '/feed.xml' | relative_url }}">RSS 구독 <span aria-hidden="true">↗</span></a>
+  </header>
   <div class="blog-tools">
-    <a href="{{ '/blog/tags/' | relative_url }}">태그별 글 보기</a>
-    <form class="blog-search" role="search" data-blog-search="{{ '/blog/search.json' | relative_url }}" hidden>
+    <form class="blog-search" role="search" data-blog-search="{{ '/blog/search.json' | relative_url }}" aria-controls="blog-search-results" hidden>
       <div class="blog-search__field">
         <label for="blog-query">글 검색</label>
         <input id="blog-query" type="search" name="q" placeholder="제목, 요약, 태그" autocomplete="off" maxlength="200">
@@ -24,16 +29,23 @@ description: 정슬기의 개발 블로그 — 백엔드, 인프라, 스마트�
       </div>
       <button class="btn" type="submit">검색</button>
     </form>
+    <a class="journal-tags-link" href="{{ '/blog/tags/' | relative_url }}">모든 태그 보기 <span aria-hidden="true">→</span></a>
   </div>
 
-  <div data-blog-search-results hidden>
+  {% if paginator.page == 1 %}
+    {% include journal-featured.html %}
+  {% endif %}
+
+  <section id="blog-search-results" data-blog-search-results aria-labelledby="blog-search-title" hidden>
+    <h2 id="blog-search-title">검색 결과</h2>
     <p class="blog-search__status" role="status"></p>
     <ul class="blog-search__results"></ul>
     <button class="btn" type="button" data-search-retry hidden>다시 시도</button>
     <button class="btn" type="button" data-search-more hidden>검색 결과 더 보기</button>
-  </div>
+  </section>
 
-  <div data-blog-archive>
+  <section class="journal-archive" data-blog-archive aria-labelledby="blog-archive-title">
+    <h2 id="blog-archive-title">전체 글</h2>
     <div class="post-list">
       {% for post in paginator.posts %}
         {% include post-card.html post=post %}
@@ -43,14 +55,14 @@ description: 정슬기의 개발 블로그 — 백엔드, 인프라, 스마트�
     {% if paginator.total_pages > 1 %}
     <nav class="pagination" aria-label="블로그 페이지">
       {% if paginator.previous_page %}
-        <a href="{{ paginator.previous_page_path | relative_url }}">← prev</a>
+        <a href="{{ paginator.previous_page_path | relative_url }}" rel="prev">← 이전</a>
       {% endif %}
       <span class="pagination__info mono-label">{{ paginator.page }} / {{ paginator.total_pages }}</span>
       {% if paginator.next_page %}
-        <a href="{{ paginator.next_page_path | relative_url }}">next →</a>
+        <a href="{{ paginator.next_page_path | relative_url }}" rel="next">다음 →</a>
       {% endif %}
     </nav>
     {% endif %}
-  </div>
+  </section>
 </div>
 <script defer src="{{ '/assets/js/blog-search.js' | relative_url }}"></script>

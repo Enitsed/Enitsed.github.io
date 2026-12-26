@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="post section">
   <p class="mono-label">
-    <a href="{{ '/blog/' | relative_url }}">← blog</a>
+    <a href="{{ '/blog/' | relative_url }}">← 블로그</a>
   </p>
   <h1 class="post__title">{{ page.title | escape }}</h1>
   <p class="post__meta mono-label">
@@ -30,6 +30,20 @@ layout: default
     </div>
   </div>
   <span class="post-copy-status" role="status"></span>
+  {% include post-projects.html %}
+  {% for series in site.data.journal.series %}
+    {% assign matching_posts = series.posts | where: "url", page.url %}
+    {% if matching_posts.size > 0 %}
+      <section class="journal-post-guide" aria-labelledby="post-series-title">
+        <div class="journal-post-guide__heading">
+          <h2 id="post-series-title">{{ series.title | escape }}</h2>
+          <a href="{{ '/blog/' | relative_url }}#series">모든 시리즈 <span aria-hidden="true">→</span></a>
+        </div>
+        {% include journal-series-posts.html series=series current=page.url %}
+      </section>
+      {% break %}
+    {% endif %}
+  {% endfor %}
   {% include post-nav.html %}
   {% if page.tags and page.tags != empty %}
     <div data-related-posts="{{ '/blog/search.json' | relative_url }}" data-post-url="{{ page.url | relative_url }}">

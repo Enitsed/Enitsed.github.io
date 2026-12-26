@@ -1,11 +1,22 @@
-<nav class="nav">
+<nav class="nav" aria-label="주 메뉴">
   <div class="container nav__inner">
-    <a class="nav__logo" href="{{ '/' | relative_url }}">seulgi.dev</a>
+    <a class="nav__logo" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+      <span aria-hidden="true">&gt;_</span> seulgi.dev
+    </a>
     <div class="nav__links">
-      <a href="{{ '/work/' | relative_url }}"{% if page.url contains '/work' %} class="is-active"{% endif %}>work</a>
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} class="is-active"{% endif %}>blog</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} class="is-active"{% endif %}>about</a>
-      <a href="{{ '/stars/' | relative_url }}"{% if page.url contains '/stars' %} class="is-active"{% endif %}>stars</a>
+      <a href="{{ '/work/' | relative_url }}"{% if page.url == '/work/' %} aria-current="page"{% elsif page.url contains '/work/' %} aria-current="location"{% endif %}>프로젝트</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>경력</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.url contains '/blog/' %} aria-current="location"{% endif %}>블로그</a>
+      <a href="{{ '/stars/' | relative_url }}"{% if page.url == '/stars/' %} aria-current="page"{% endif %}>Stars</a>
+      <button class="nav__theme" type="button" data-theme-toggle aria-label="밝은 테마" aria-pressed="false" hidden>
+        <svg class="nav__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+        </svg>
+        <svg class="nav__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 15a8.8 8.8 0 0 1-11.4-11.4A8.8 8.8 0 1 0 20.5 15Z"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </nav>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="330" viewBox="0 0 540 330">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#152c4b"/>
+      <stop offset="1" stop-color="#0a1426"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#5288e3" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#5288e3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="top" x2="0" y2="1">
+      <stop stop-color="#4e92e7"/>
+      <stop offset="1" stop-color="#213e71"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#162e51"/>
+      <stop offset=".54" stop-color="#2b5387"/>
+      <stop offset="1" stop-color="#153251"/>
+    </linearGradient>
+    <pattern id="grid" width="52" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 0l52 26M0 26L52 0" fill="none" stroke="#345783" stroke-width=".55"/>
+    </pattern>
+    <linearGradient id="grid-fade" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".76"/>
+    </linearGradient>
+    <mask id="floor">
+      <rect width="540" height="330" fill="url(#grid-fade)"/>
+    </mask>
+    <g id="server">
+      <path d="M-43 0v15L0 36V21Z" fill="#17375d"/>
+      <path d="M43 0v15L0 36V21Z" fill="#102743"/>
+      <path d="M-43 0 0-21 43 0 0 21Z" fill="url(#top)"/>
+      <path d="M-43 0 0-21 43 0v15L0 36l-43-21ZM-43 0 0 21 43 0M0 21v15" fill="none" stroke="#638dc1" stroke-width="1"/>
+      <path d="M-33 10l8 4m5 2 5 2" stroke="#9dd0ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="32" cy="12" r="1.9" fill="#a1e5ff"/>
+    </g>
+  </defs>
+  <rect width="540" height="330" fill="url(#background)"/>
+  <ellipse cx="277" cy="172" rx="255" ry="164" fill="url(#halo)"/>
+  <rect y="74" width="540" height="233" fill="url(#grid)" mask="url(#floor)"/>
+  <path d="M18 38V18h20m464 0h20v20M18 292v20h20m464 0h20v-20" fill="none" stroke="#45628a" stroke-width="1"/>
+  <path d="M88 239 173 281l47-23 34 17 111-56 34 17 63-32" fill="none" stroke="#365983" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g fill="none" stroke="#4db2ff">
+    <path d="m123 192 35-18 55 27 45-23 39 20 60-30 33 16 62-31" stroke-width="7" opacity=".16"/>
+    <path d="m123 192 35-18 55 27 45-23 39 20 60-30 33 16 62-31" stroke="#87cfff" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+  <g fill="#addbff" stroke="#223e63" stroke-width="1">
+    <circle cx="158" cy="174" r="4"/>
+    <circle cx="258" cy="178" r="4"/>
+    <circle cx="390" cy="184" r="4"/>
+  </g>
+  <g stroke="#527ca9" stroke-width="1" fill="#122844" fill-opacity=".53">
+    <path d="m38 215 54-27 54 27-54 27Z"/>
+    <path d="m174 208 39-20 39 20-39 20Z"/>
+    <path d="m282 211 48-24 48 24-48 24Z"/>
+    <path d="m406 185 50-25 50 25-50 25Z"/>
+  </g>
+  <g transform="translate(92 180)">
+    <use href="#server" y="6"/>
+    <use href="#server" y="-14"/>
+    <use href="#server" y="-34"/>
+    <path d="m-19-34 19-9 19 9-19 9Z" fill="#80b9fa" fill-opacity=".24" stroke="#9dc9ff" stroke-width=".8"/>
+  </g>
+  <g transform="translate(213 167)" stroke-linejoin="round">
+    <path d="M-29 0v22L0 36V14Z" fill="#193b65" stroke="#6e9bd1"/>
+    <path d="M29 0v22L0 36V14Z" fill="#102a4b" stroke="#6e9bd1"/>
+    <path d="M-29 0 0-14 29 0 0 14Z" fill="url(#top)" stroke="#9bc9ff"/>
+    <path d="m-12 0 7-4 10 5 7-4m-6 0h6v4" fill="none" stroke="#dbedff" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="m5 25 17-8" stroke="#87cfff" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(330 139)" stroke="#83aee1">
+    <path d="M-34 0v54c0 7.5 15.2 13 34 13s34-5.5 34-13V0Z" fill="url(#metal)"/>
+    <ellipse rx="34" ry="13" fill="url(#top)"/>
+    <path d="M-34 18c0 7.5 15.2 13 34 13s34-5.5 34-13m-68 18c0 7.5 15.2 13 34 13s34-5.5 34-13" fill="none" stroke="#709ac9"/>
+    <ellipse rx="19" ry="6.4" fill="#8cbdff" fill-opacity=".2" stroke="#a1caff" stroke-width=".7"/>
+    <path d="m20 20 5-1m-5 19 5-1m-5 19 5-1" stroke="#a9e2ff" stroke-linecap="round" stroke-width="2"/>
+  </g>
+  <g transform="translate(421 84)" stroke-linejoin="round">
+    <path d="m0 31 67-32 9 5v60L9 96l-9-6Z" fill="#182f51" stroke="#668fc1"/>
+    <path d="M9 37 76 4v60L9 96Z" fill="url(#metal)" stroke="#8fbbf1"/>
+    <path d="m15 42 55-27v44L15 86Z" fill="#132948" stroke="#6c9ad1"/>
+    <path d="m21 76 44-22m-44 22V52" fill="none" stroke="#5585bd"/>
+    <path d="m26 72v-9l6-3v9m5-3V51l6-3v15m5-3v-9l6-3v9m5-3V35l6-3v19" fill="#79b9ff"/>
+    <path d="m37 86 14-7v15l-14 7Zm-7 19 28-14 7 3-28 14Z" fill="#244c79" stroke="#7da9df"/>
+  </g>
+  <g fill="none" stroke="#587aa4" stroke-width="1" stroke-dasharray="2 3">
+    <path d="M92 246v17m121-30v30m117-21v21m126-47v47"/>
+  </g>
+  <g fill="#d7e9ff" font-family="ui-monospace,Consolas,monospace" font-size="13" text-anchor="middle">
+    <text x="92" y="284">Read Replica</text>
+    <text x="213" y="284">ETL</text>
+    <text x="330" y="284">Analytics DB</text>
+    <text x="456" y="284">Superset</text>
+  </g>
+</svg>
